@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teddy Day - Find the Heart 🧸💖</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      font-family: 'Nunito', sans-serif;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+    
+    @keyframes floatHeart {
+      0% { transform: translateY(100%) scale(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100%) scale(1); opacity: 0; }
+    }
+    
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1) rotate(180deg); }
+    }
+    
+    @keyframes wiggleEar {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-15deg); }
+      75% { transform: rotate(15deg); }
+    }
+    
+    @keyframes wave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-20deg); }
+      75% { transform: rotate(20deg); }
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: scaleY(1) scaleX(1); }
+      30% { transform: scaleY(0.9) scaleX(1.1); }
+      60% { transform: scaleY(1.05) scaleX(0.95); }
+    }
+    
+    @keyframes heartReveal {
+      0% { transform: scale(0); opacity: 0; }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    @keyframes glow {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(186, 85, 211, 0.5)); }
+      50% { filter: drop-shadow(0 0 25px rgba(186, 85, 211, 0.8)); }
+    }
+    
+    @keyframes hug {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    
+    @keyframes messageReveal {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes blush {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    
+    @keyframes headTilt {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-15deg); }
+    }
+    
+    @keyframes eyeWink {
+      0%, 50%, 100% { transform: scaleY(1); }
+      25% { transform: scaleY(0.1); }
+      75% { transform: scaleY(0.1); }
+    }
+    
+    @keyframes eyePop {
+      0%, 100% { r: 8; }
+      50% { r: 11; }
+    }
+    
+    @keyframes bodyShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-3px); }
+      75% { transform: translateX(3px); }
+    }
+    
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.1); }
+      50% { transform: scale(1.15); }
+      75% { transform: scale(1.1); }
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    @keyframes jump {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-40px); }
+    }
+    
+    @keyframes swayLeft {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      50% { transform: translateX(-15px) rotate(-5deg); }
+    }
+    
+    @keyframes swayRight {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      50% { transform: translateX(15px) rotate(5deg); }
+    }
+    
+    @keyframes surprised {
+      0%, 100% { ry: 10; }
+      50% { ry: 14; }
+    }
+    
+    .floating-heart {
+      position: absolute;
+      animation: floatHeart 4s ease-in-out forwards;
+      pointer-events: none;
+    }
+    
+    .sparkle {
+      position: absolute;
+      animation: sparkle 1.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    
+    .wiggle-left {
+      animation: wiggleEar 0.5s ease-in-out;
+      transform-origin: bottom right;
+    }
+    
+    .wiggle-right {
+      animation: wiggleEar 0.5s ease-in-out;
+      transform-origin: bottom left;
+    }
+    
+    .wave-anim {
+      animation: wave 0.6s ease-in-out;
+      transform-origin: top center;
+    }
+    
+    .bounce-anim {
+      animation: bounce 0.5s ease-in-out;
+    }
+    
+    .heart-reveal {
+      animation: heartReveal 0.8s ease-out forwards;
+    }
+    
+    .glow-effect {
+      animation: glow 2s ease-in-out infinite;
+    }
+    
+    .hug-anim {
+      animation: hug 1s ease-in-out infinite;
+    }
+    
+    .message-reveal {
+      animation: messageReveal 0.8s ease-out forwards;
+    }
+    
+    .blush-appear {
+      animation: blush 0.5s ease-out forwards;
+    }
+    
+    .pulse-anim {
+      animation: pulse 0.6s ease-in-out;
+    }
+    
+    .teddy-area {
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .teddy-area:active {
+      transform: scale(0.95);
+    }
+    
+    .teddy-area.pulse-guide {
+      animation: pulse 1s ease-in-out infinite;
+    }
+    
+    .bg-sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    
+    .head-tilt {
+      animation: headTilt 0.6s ease-in-out;
+    }
+    
+    .eye-wink {
+      animation: eyeWink 0.8s ease-in-out;
+    }
+    
+    .eye-pop {
+      animation: eyePop 0.5s ease-in-out;
+    }
+    
+    .body-shake {
+      animation: bodyShake 0.4s ease-in-out;
+    }
+    
+    .heart-beat {
+      animation: heartBeat 1s ease-in-out;
+    }
+    
+    .spin-around {
+      animation: spin 1s ease-in-out;
+    }
+    
+    .jump-up {
+      animation: jump 0.8s ease-out;
+    }
+    
+    .sway-left {
+      animation: swayLeft 0.6s ease-in-out;
+    }
+    
+    .sway-right {
+      animation: swayRight 0.6s ease-in-out;
+    }
+    
+    .surprised {
+      animation: surprised 0.4s ease-in-out;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="h-full w-full overflow-auto" style="background: linear-gradient(180deg, #FFF5F5 0%, #FFE4E6 50%, #FECDD3 100%);"><!-- Background Sparkles -->
+   <div class="bg-sparkles" id="bgSparkles"></div><!-- Floating Hearts Container -->
+   <div id="floatingHearts" class="fixed inset-0 pointer-events-none overflow-hidden"></div><!-- Main Content -->
+   <div class="min-h-full flex flex-col items-center justify-center px-4 py-8 relative z-10"><!-- Title -->
+    <h1 id="mainTitle" class="text-3xl md:text-4xl font-extrabold text-center mb-2" style="color: #BE185D;">Happy Teddy Day 🧸💖</h1><!-- Instruction -->
+    <p id="instructionText" class="text-lg md:text-xl text-center mb-8 opacity-80" style="color: #9D174D;">Tap the teddy to find the hidden heart 💕</p><!-- Teddy Bear Container -->
+    <div id="teddyContainer" class="relative" style="width: min(320px, 85vw); height: min(380px, 100vw);"><!-- Glow Effect (hidden initially) -->
+     <div id="glowEffect" class="absolute inset-0 rounded-full opacity-0 transition-opacity duration-1000" style="background: radial-gradient(circle, rgba(186,85,211,0.4) 0%, transparent 70%); transform: scale(1.2);"></div><!-- SVG Teddy Bear -->
+     <svg id="teddySvg" viewbox="0 0 200 240" class="w-full h-full relative z-10"><!-- Left Ear --> <g id="leftEar" class="teddy-area" onclick="tapArea('leftEar')">
+       <ellipse cx="45" cy="45" rx="30" ry="32" fill="#D4A574" />
+       <ellipse cx="45" cy="45" rx="18" ry="20" fill="#E8C4A0" />
+      </g> <!-- Right Ear --> <g id="rightEar" class="teddy-area" onclick="tapArea('rightEar')">
+       <ellipse cx="155" cy="45" rx="30" ry="32" fill="#D4A574" />
+       <ellipse cx="155" cy="45" rx="18" ry="20" fill="#E8C4A0" />
+      </g> <!-- Head --> <ellipse cx="100" cy="75" rx="55" ry="50" fill="#D4A574" /> <!-- Body --> <g id="body">
+       <ellipse cx="100" cy="165" rx="65" ry="70" fill="#D4A574" />
+       <ellipse cx="100" cy="160" rx="45" ry="45" fill="#E8C4A0" />
+      </g> <!-- Left Paw --> <g id="leftPaw" class="teddy-area" onclick="tapArea('leftPaw')">
+       <ellipse cx="40" cy="170" rx="22" ry="28" fill="#D4A574" />
+       <ellipse cx="38" cy="175" rx="12" ry="15" fill="#C49A6C" />
+      </g> <!-- Right Paw --> <g id="rightPaw" class="teddy-area" onclick="tapArea('rightPaw')">
+       <ellipse cx="160" cy="170" rx="22" ry="28" fill="#D4A574" />
+       <ellipse cx="162" cy="175" rx="12" ry="15" fill="#C49A6C" />
+      </g> <!-- Belly (tappable - has the heart!) --> <g id="belly" class="teddy-area" onclick="tapArea('belly')">
+       <ellipse cx="100" cy="165" rx="35" ry="35" fill="#E8C4A0" opacity="0.8" />
+      </g> <!-- Hidden Heart (initially invisible) --> <g id="hiddenHeart" style="opacity: 0; transform-origin: 100px 165px;">
+       <path d="M100 145 C85 130, 60 140, 70 160 C75 175, 100 195, 100 195 C100 195, 125 175, 130 160 C140 140, 115 130, 100 145" fill="#BA55D3" stroke="#9D4EDD" stroke-width="2" />
+       <ellipse cx="85" cy="155" rx="8" ry="6" fill="#D8A3FF" opacity="0.6" />
+      </g> <!-- Face --> <g id="face"><!-- Eyes -->
+       <g id="eyes">
+        <ellipse id="leftEye" cx="80" cy="70" rx="8" ry="10" fill="#4A3728" />
+        <ellipse id="rightEye" cx="120" cy="70" rx="8" ry="10" fill="#4A3728" />
+        <ellipse cx="82" cy="67" rx="3" ry="4" fill="white" opacity="0.8" />
+        <ellipse cx="122" cy="67" rx="3" ry="4" fill="white" opacity="0.8" />
+       </g> <!-- Happy Eyes (hidden initially) -->
+       <g id="happyEyes" style="display: none;">
+        <path d="M72 70 Q80 62 88 70" stroke="#4A3728" stroke-width="4" fill="none" stroke-linecap="round" />
+        <path d="M112 70 Q120 62 128 70" stroke="#4A3728" stroke-width="4" fill="none" stroke-linecap="round" />
+       </g> <!-- Nose -->
+       <ellipse cx="100" cy="90" rx="10" ry="7" fill="#8B6914" />
+       <ellipse cx="98" cy="88" rx="3" ry="2" fill="#B8860B" opacity="0.5" /> <!-- Mouth -->
+       <path id="mouth" d="M90 100 Q100 110 110 100" stroke="#8B6914" stroke-width="3" fill="none" stroke-linecap="round" /> <!-- Happy Mouth (hidden initially) -->
+       <path id="happyMouth" d="M85 100 Q100 118 115 100" stroke="#8B6914" stroke-width="3" fill="none" stroke-linecap="round" style="display: none;" /> <!-- Blush (hidden initially) -->
+       <g id="blush" style="opacity: 0;">
+        <ellipse cx="65" cy="85" rx="12" ry="6" fill="#FFB6C1" opacity="0.6" />
+        <ellipse cx="135" cy="85" rx="12" ry="6" fill="#FFB6C1" opacity="0.6" />
+       </g>
+      </g> <!-- Feet --> <ellipse cx="70" cy="230" rx="25" ry="15" fill="#D4A574" /> <ellipse cx="130" cy="230" rx="25" ry="15" fill="#D4A574" /> <ellipse cx="65" cy="232" rx="8" ry="5" fill="#C49A6C" /> <ellipse cx="130" cy="232" rx="8" ry="5" fill="#C49A6C" /> <!-- Bow --> <g id="bow">
+       <path d="M85 120 Q70 110 75 130 Q80 140 95 135" fill="#BA55D3" />
+       <path d="M115 120 Q130 110 125 130 Q120 140 105 135" fill="#BA55D3" />
+       <ellipse cx="100" cy="125" rx="8" ry="6" fill="#9D4EDD" />
+      </g>
+     </svg><!-- Tap Feedback Sparkles -->
+     <div id="tapSparkles" class="absolute inset-0 pointer-events-none"></div>
+    </div><!-- Hint Text -->
+    <p id="hintText" class="mt-6 text-base text-center opacity-70 transition-all duration-500" style="color: #9D174D;">Try tapping different parts! 🐻</p><!-- Romantic Message (hidden initially) -->
+    <div id="messageContainer" class="mt-8 px-6 py-4 rounded-3xl max-w-sm text-center opacity-0 transform translate-y-4" style="background: rgba(255,255,255,0.7); backdrop-filter: blur(10px); display: none;">
+     <p id="revealMessage" class="text-xl font-bold" style="color: #BE185D;">You didn't just find the heart… you already own it 🧸💖</p>
+     <p class="mt-2 text-sm opacity-70" style="color: #9D174D;">Forever yours, with all my love 💕</p>
+    </div><!-- Play Again Button (hidden initially) --> <button id="playAgainBtn" onclick="resetGame()" class="mt-6 px-8 py-3 rounded-full font-bold text-lg transition-all duration-300 hover:scale-105 active:scale-95 opacity-0" style="background: linear-gradient(135deg, #BA55D3, #9D4EDD); color: white; display: none; box-shadow: 0 4px 15px rgba(186,85,211,0.4);"> Play Again 💫 </button>
+   </div>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      main_title: "Happy Teddy Day 🧸💖",
+      instruction_text: "Tap the teddy to find the hidden heart 💕",
+      reveal_message: "You didn't just find the heart… you already own it 🧸💖",
+      background_color: "#FFF5F5",
+      teddy_color: "#D4A574",
+      heart_color: "#BA55D3",
+      text_color: "#BE185D",
+      accent_color: "#9D4EDD"
+    };
+
+    let config = { ...defaultConfig };
+    let heartFound = false;
+    let tapSequence = [];
+    const requiredSequence = ['leftEar', 'rightEar', 'leftPaw', 'rightPaw'];
+    let currentGuideIndex = 0;
+    let canTap = true;
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = { ...defaultConfig, ...newConfig };
+          applyConfig();
+        },
+        mapToCapabilities: (cfg) => ({
+          recolorables: [
+            {
+              get: () => cfg.background_color || defaultConfig.background_color,
+              set: (value) => {
+                cfg.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => cfg.teddy_color || defaultConfig.teddy_color,
+              set: (value) => {
+                cfg.teddy_color = value;
+                window.elementSdk.setConfig({ teddy_color: value });
+              }
+            },
+            {
+              get: () => cfg.heart_color || defaultConfig.heart_color,
+              set: (value) => {
+                cfg.heart_color = value;
+                window.elementSdk.setConfig({ heart_color: value });
+              }
+            },
+            {
+              get: () => cfg.text_color || defaultConfig.text_color,
+              set: (value) => {
+                cfg.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => cfg.accent_color || defaultConfig.accent_color,
+              set: (value) => {
+                cfg.accent_color = value;
+                window.elementSdk.setConfig({ accent_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ["main_title", cfg.main_title || defaultConfig.main_title],
+          ["instruction_text", cfg.instruction_text || defaultConfig.instruction_text],
+          ["reveal_message", cfg.reveal_message || defaultConfig.reveal_message]
+        ])
+      });
+    }
+
+    function applyConfig() {
+      // Update text content
+      document.getElementById('mainTitle').textContent = config.main_title || defaultConfig.main_title;
+      document.getElementById('instructionText').textContent = config.instruction_text || defaultConfig.instruction_text;
+      document.getElementById('revealMessage').textContent = config.reveal_message || defaultConfig.reveal_message;
+      
+      // Update colors
+      const bgColor = config.background_color || defaultConfig.background_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const accentColor = config.accent_color || defaultConfig.accent_color;
+      const heartColor = config.heart_color || defaultConfig.heart_color;
+      const teddyColor = config.teddy_color || defaultConfig.teddy_color;
+      
+      document.getElementById('app').style.background = `linear-gradient(180deg, ${bgColor} 0%, ${adjustColor(bgColor, -10)} 50%, ${adjustColor(bgColor, -20)} 100%)`;
+      document.getElementById('mainTitle').style.color = textColor;
+      document.getElementById('instructionText').style.color = adjustColor(textColor, 20);
+      document.getElementById('hintText').style.color = adjustColor(textColor, 20);
+      
+      // Update teddy colors
+      const teddyParts = document.querySelectorAll('#leftEar > ellipse:first-child, #rightEar > ellipse:first-child, #body > ellipse:first-child, #leftPaw > ellipse:first-child, #rightPaw > ellipse:first-child');
+      teddyParts.forEach(part => part.setAttribute('fill', teddyColor));
+      
+      // Update heart color
+      const heartPath = document.querySelector('#hiddenHeart path');
+      if (heartPath) {
+        heartPath.setAttribute('fill', heartColor);
+        heartPath.setAttribute('stroke', accentColor);
+      }
+      
+      // Update heart ellipse
+      const heartEllipse = document.querySelector('#hiddenHeart ellipse');
+      if (heartEllipse) {
+        heartEllipse.setAttribute('fill', adjustColor(heartColor, 30));
+      }
+      
+      // Update bow color
+      const bowPaths = document.querySelectorAll('#bow path');
+      bowPaths.forEach(p => p.setAttribute('fill', heartColor));
+      const bowCenter = document.querySelector('#bow ellipse');
+      if (bowCenter) bowCenter.setAttribute('fill', accentColor);
+      
+      // Update button
+      const btn = document.getElementById('playAgainBtn');
+      btn.style.background = `linear-gradient(135deg, ${heartColor}, ${accentColor})`;
+      btn.style.boxShadow = `0 4px 15px ${adjustColor(heartColor, -20)}66`;
+      
+      // Update glow effect
+      document.getElementById('glowEffect').style.background = `radial-gradient(circle, rgba(${hexToRgb(heartColor).join(',')},0.4) 0%, transparent 70%)`;
+    }
+    
+    function hexToRgb(hex) {
+      const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+      return result ? [
+        parseInt(result[1], 16),
+        parseInt(result[2], 16),
+        parseInt(result[3], 16)
+      ] : [0, 0, 0];
+    }
+    
+    function adjustColor(hex, percent) {
+      const num = parseInt(hex.replace('#', ''), 16);
+      const amt = Math.round(2.55 * percent);
+      const R = Math.max(0, Math.min(255, (num >> 16) + amt));
+      const G = Math.max(0, Math.min(255, ((num >> 8) & 0x00FF) + amt));
+      const B = Math.max(0, Math.min(255, (num & 0x0000FF) + amt));
+      return '#' + (0x1000000 + R * 0x10000 + G * 0x100 + B).toString(16).slice(1);
+    }
+
+    // Create background sparkles
+    function createBgSparkles() {
+      const container = document.getElementById('bgSparkles');
+      container.innerHTML = '';
+      for (let i = 0; i < 15; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.innerHTML = '✨';
+        sparkle.className = 'sparkle';
+        sparkle.style.cssText = `
+          left: ${Math.random() * 100}%;
+          top: ${Math.random() * 100}%;
+          font-size: ${12 + Math.random() * 16}px;
+          animation-delay: ${Math.random() * 3}s;
+        `;
+        container.appendChild(sparkle);
+      }
+      
+      // Add floating mini hearts
+      for (let i = 0; i < 8; i++) {
+        const heart = document.createElement('div');
+        heart.innerHTML = '💕';
+        heart.style.cssText = `
+          position: absolute;
+          left: ${Math.random() * 100}%;
+          top: ${Math.random() * 100}%;
+          font-size: ${10 + Math.random() * 12}px;
+          opacity: 0.3;
+          animation: float ${4 + Math.random() * 4}s ease-in-out infinite;
+          animation-delay: ${Math.random() * 3}s;
+        `;
+        container.appendChild(heart);
+      }
+    }
+
+    // Create tap sparkles
+    function createTapSparkles(x, y) {
+      const container = document.getElementById('tapSparkles');
+      for (let i = 0; i < 5; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.innerHTML = '✨';
+        sparkle.style.cssText = `
+          position: absolute;
+          left: ${x + (Math.random() - 0.5) * 60}px;
+          top: ${y + (Math.random() - 0.5) * 60}px;
+          font-size: ${14 + Math.random() * 10}px;
+          animation: sparkle 0.8s ease-out forwards;
+          pointer-events: none;
+        `;
+        container.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 800);
+      }
+    }
+
+    // Get tap position
+    function getTapPosition(area) {
+      const positions = {
+        leftEar: { x: 70, y: 70 },
+        rightEar: { x: 250, y: 70 },
+        leftPaw: { x: 60, y: 280 },
+        rightPaw: { x: 260, y: 280 },
+        belly: { x: 160, y: 260 }
+      };
+      return positions[area] || { x: 160, y: 160 };
+    }
+
+    // Show guide pulse on next area to tap
+    function showGuide() {
+      if (currentGuideIndex < requiredSequence.length) {
+        const nextArea = requiredSequence[currentGuideIndex];
+        const element = document.getElementById(nextArea);
+        element.classList.add('pulse-guide');
+      }
+    }
+
+    // Remove guide pulse
+    function removeGuide() {
+      if (currentGuideIndex > 0) {
+        const prevArea = requiredSequence[currentGuideIndex - 1];
+        const element = document.getElementById(prevArea);
+        element.classList.remove('pulse-guide');
+      }
+    }
+
+    // Handle area taps
+    function tapArea(area) {
+      if (heartFound || !canTap) return;
+      
+      canTap = false;
+      
+      const pos = getTapPosition(area);
+      createTapSparkles(pos.x, pos.y);
+      
+      // Show blush on any tap
+      const blush = document.getElementById('blush');
+      blush.style.opacity = '0.5';
+      setTimeout(() => {
+        if (!heartFound) blush.style.opacity = '0';
+      }, 500);
+      
+      // Cute reaction messages for each part
+      const cuteMessages = {
+        leftEar: ["Hehe, that tickles! 😄", "My ear! 🤭", "Cute wiggle incoming! 👂", "Oooh, sensitive! 🙈", "Did you hear that? 👂💕"],
+        rightEar: ["Ears are funny! 🎉", "That one too! 😊", "So floppy! 👂", "Wiggle wiggle! 🤪", "My other ear is shy! 🙈"],
+        leftPaw: ["Wave! 👋", "Hi there! 🐾", "Waving hello! 💕", "That tickles! 🎉", "Best friends! 👫"],
+        rightPaw: ["Hello friend! 👋", "Nice to meet you! 🐾", "I like you! 💕", "High five! ✋", "You're awesome! 🌟"]
+      };
+      
+      // Get random cute message
+      function getRandomMessage(messages) {
+        return messages[Math.floor(Math.random() * messages.length)];
+      }
+      
+      // Check if this is the correct part in sequence
+      if (currentGuideIndex < requiredSequence.length && area === requiredSequence[currentGuideIndex]) {
+        // Correct tap!
+        let message = '';
+        let cuteReaction = '';
+        
+        switch(area) {
+          case 'leftEar':
+            animateEar('left');
+            message = "Great! Left ear! 👂";
+            cuteReaction = getRandomMessage(cuteMessages.leftEar);
+            break;
+          case 'rightEar':
+            animateEar('right');
+            message = "Perfect! Right ear! 👂";
+            cuteReaction = getRandomMessage(cuteMessages.rightEar);
+            break;
+          case 'leftPaw':
+            animatePaw('left');
+            message = "Awesome! Left paw! 🐾";
+            cuteReaction = getRandomMessage(cuteMessages.leftPaw);
+            break;
+          case 'rightPaw':
+            animatePaw('right');
+            message = "Wonderful! Right paw! 🐾";
+            cuteReaction = getRandomMessage(cuteMessages.rightPaw);
+            break;
+        }
+        
+        // Show the cute reaction first, then transition to guide message
+        updateHint(cuteReaction);
+        removeGuide();
+        currentGuideIndex++;
+        
+        setTimeout(() => {
+          updateHint(message);
+        }, 800);
+        
+        setTimeout(() => {
+          if (currentGuideIndex < requiredSequence.length) {
+            // Show next guide
+            showGuide();
+            const nextAreaName = requiredSequence[currentGuideIndex];
+            let nextMessage = '';
+            switch(nextAreaName) {
+              case 'leftEar': nextMessage = "Now tap the left ear! 👂"; break;
+              case 'rightEar': nextMessage = "Now tap the right ear! 👂"; break;
+              case 'leftPaw': nextMessage = "Now tap the left paw! 🐾"; break;
+              case 'rightPaw': nextMessage = "Now tap the right paw! 🐾"; break;
+            }
+            updateHint(nextMessage);
+          } else {
+            // All parts tapped! Time for the belly
+            updateHint("Now tap the belly for the surprise! 💕");
+          }
+          canTap = true;
+        }, 1600);
+      } else if (area === 'belly' && currentGuideIndex === requiredSequence.length) {
+        // All sequence complete, reveal heart!
+        animateBounce();
+        updateHint("You found the heart! 💕");
+        setTimeout(() => {
+          revealHeart();
+        }, 300);
+      } else {
+        // Wrong tap - show cute reaction first, then redirect
+        let cuteReaction = getRandomMessage(cuteMessages[area] || ['Try again! 🐻']);
+        updateHint(cuteReaction);
+        
+        let hint = '';
+        if (currentGuideIndex < requiredSequence.length) {
+          const nextAreaName = requiredSequence[currentGuideIndex];
+          switch(nextAreaName) {
+            case 'leftEar': hint = "Tap the left ear next! 👂"; break;
+            case 'rightEar': hint = "Tap the right ear next! 👂"; break;
+            case 'leftPaw': hint = "Tap the left paw next! 🐾"; break;
+            case 'rightPaw': hint = "Tap the right paw next! 🐾"; break;
+          }
+        } else {
+          hint = "Almost there! Now tap the belly! 💕";
+        }
+        
+        setTimeout(() => {
+          updateHint(hint);
+          canTap = true;
+        }, 1000);
+      }
+    }
+
+    function animateEar(side) {
+      const ear = document.getElementById(side === 'left' ? 'leftEar' : 'rightEar');
+      ear.classList.remove('wiggle-left', 'wiggle-right');
+      void ear.offsetWidth;
+      ear.classList.add(side === 'left' ? 'wiggle-left' : 'wiggle-right');
+      
+      // Remove animation after it completes
+      setTimeout(() => {
+        ear.classList.remove('wiggle-left', 'wiggle-right');
+      }, 500);
+      
+      // Head tilt reaction
+      const head = document.querySelector('#face');
+      head.classList.remove('head-tilt');
+      void head.offsetWidth;
+      head.classList.add('head-tilt');
+      
+      setTimeout(() => {
+        head.classList.remove('head-tilt');
+      }, 600);
+      
+      // Eye wink
+      const eyes = document.querySelectorAll('#eyes ellipse');
+      eyes.forEach(eye => {
+        eye.classList.remove('eye-wink');
+        void eye.offsetWidth;
+        eye.classList.add('eye-wink');
+      });
+      
+      setTimeout(() => {
+        eyes.forEach(eye => {
+          eye.classList.remove('eye-wink');
+        });
+      }, 800);
+      
+      // Cute body wiggle
+      const body = document.getElementById('body');
+      body.classList.remove('body-shake');
+      void body.offsetWidth;
+      body.classList.add('body-shake');
+      
+      setTimeout(() => {
+        body.classList.remove('body-shake');
+      }, 400);
+    }
+
+    function animatePaw(side) {
+      const paw = document.getElementById(side === 'left' ? 'leftPaw' : 'rightPaw');
+      paw.classList.remove('wave-anim');
+      void paw.offsetWidth;
+      paw.classList.add('wave-anim');
+      
+      setTimeout(() => {
+        paw.classList.remove('wave-anim');
+      }, 600);
+      
+      // Sway animation for personality
+      const teddySvg = document.getElementById('teddySvg');
+      teddySvg.classList.remove('sway-left', 'sway-right');
+      void teddySvg.offsetWidth;
+      teddySvg.classList.add(side === 'left' ? 'sway-right' : 'sway-left');
+      
+      setTimeout(() => {
+        teddySvg.classList.remove('sway-left', 'sway-right');
+      }, 600);
+      
+      // Big smile
+      const happyMouth = document.getElementById('happyMouth');
+      if (happyMouth.style.display !== 'block') {
+        const mouth = document.getElementById('mouth');
+        mouth.style.opacity = '0.7';
+        setTimeout(() => { mouth.style.opacity = '1'; }, 300);
+      }
+      
+      // Body jump!
+      const body = document.getElementById('body');
+      body.classList.remove('jump-up');
+      void body.offsetWidth;
+      body.classList.add('jump-up');
+      
+      setTimeout(() => {
+        body.classList.remove('jump-up');
+      }, 800);
+    }
+
+    function animateBounce() {
+      const body = document.getElementById('body');
+      body.classList.remove('bounce-anim');
+      void body.offsetWidth;
+      body.classList.add('bounce-anim');
+      
+      // Head bounce too
+      const head = document.querySelector('#face');
+      head.classList.remove('jump-up');
+      void head.offsetWidth;
+      head.classList.add('jump-up');
+    }
+
+    function updateHint(text) {
+      const hint = document.getElementById('hintText');
+      hint.style.opacity = '0';
+      setTimeout(() => {
+        hint.textContent = text;
+        hint.style.opacity = '0.8';
+      }, 200);
+    }
+
+    function revealHeart() {
+      heartFound = true;
+      
+      // Surprise eye pop!
+      const leftEye = document.getElementById('leftEye');
+      const rightEye = document.getElementById('rightEye');
+      leftEye.classList.remove('eye-pop');
+      rightEye.classList.remove('eye-pop');
+      void leftEye.offsetWidth;
+      leftEye.classList.add('eye-pop');
+      rightEye.classList.add('eye-pop');
+      
+      // Hide normal eyes, show happy eyes
+      setTimeout(() => {
+        document.getElementById('eyes').style.display = 'none';
+        document.getElementById('happyEyes').style.display = 'block';
+      }, 250);
+      
+      // Show happy mouth
+      document.getElementById('mouth').style.display = 'none';
+      document.getElementById('happyMouth').style.display = 'block';
+      
+      // Show permanent blush
+      const blush = document.getElementById('blush');
+      blush.classList.add('blush-appear');
+      blush.style.opacity = '1';
+      
+      // Reveal heart with animation
+      const heart = document.getElementById('hiddenHeart');
+      heart.classList.add('heart-reveal', 'glow-effect', 'heart-beat');
+      heart.style.opacity = '1';
+      
+      // Add glow effect
+      document.getElementById('glowEffect').style.opacity = '1';
+      
+      // Teddy spinning with joy!
+      document.getElementById('teddySvg').classList.add('hug-anim', 'spin-around');
+      
+      // Update hint
+      updateHint("You found it! 💖");
+      
+      // Show celebration hearts
+      createCelebrationHearts();
+      
+      // Show message
+      setTimeout(() => {
+        const msgContainer = document.getElementById('messageContainer');
+        msgContainer.style.display = 'block';
+        setTimeout(() => {
+          msgContainer.classList.add('message-reveal');
+          msgContainer.style.opacity = '1';
+          msgContainer.style.transform = 'translateY(0)';
+        }, 50);
+      }, 800);
+      
+      // Show play again button
+      setTimeout(() => {
+        const btn = document.getElementById('playAgainBtn');
+        btn.style.display = 'block';
+        setTimeout(() => {
+          btn.style.opacity = '1';
+        }, 50);
+      }, 1500);
+      
+      // Hide instruction
+      document.getElementById('instructionText').style.opacity = '0';
+    }
+
+    function createCelebrationHearts() {
+      const container = document.getElementById('floatingHearts');
+      const hearts = ['💖', '💕', '💗', '💓', '🧸', '✨'];
+      
+      for (let i = 0; i < 20; i++) {
+        setTimeout(() => {
+          const heart = document.createElement('div');
+          heart.className = 'floating-heart';
+          heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+          heart.style.cssText = `
+            left: ${Math.random() * 100}%;
+            bottom: 0;
+            font-size: ${20 + Math.random() * 24}px;
+            animation-duration: ${3 + Math.random() * 3}s;
+          `;
+          container.appendChild(heart);
+          setTimeout(() => heart.remove(), 6000);
+        }, i * 150);
+      }
+    }
+
+    function resetGame() {
+      heartFound = false;
+      tapSequence = [];
+      currentGuideIndex = 0;
+      canTap = true;
+      
+      // Reset eyes
+      document.getElementById('eyes').style.display = 'block';
+      document.getElementById('happyEyes').style.display = 'none';
+      
+      // Reset mouth
+      document.getElementById('mouth').style.display = 'block';
+      document.getElementById('happyMouth').style.display = 'none';
+      
+      // Hide blush
+      const blush = document.getElementById('blush');
+      blush.classList.remove('blush-appear');
+      blush.style.opacity = '0';
+      
+      // Hide heart
+      const heart = document.getElementById('hiddenHeart');
+      heart.classList.remove('heart-reveal', 'glow-effect', 'heart-beat');
+      heart.style.opacity = '0';
+      
+      // Remove glow
+      document.getElementById('glowEffect').style.opacity = '0';
+      
+      // Stop animations
+      const teddySvg = document.getElementById('teddySvg');
+      teddySvg.classList.remove('hug-anim', 'spin-around', 'sway-left', 'sway-right');
+      
+      // Reset body animations
+      const body = document.getElementById('body');
+      body.classList.remove('bounce-anim', 'body-shake', 'jump-up');
+      
+      // Reset head animations
+      const head = document.querySelector('#face');
+      head.classList.remove('head-tilt', 'jump-up');
+      
+      // Reset eye animations
+      const eyes = document.querySelectorAll('#eyes ellipse');
+      eyes.forEach(eye => {
+        eye.classList.remove('eye-wink', 'eye-pop');
+      });
+      
+      // Hide message
+      const msgContainer = document.getElementById('messageContainer');
+      msgContainer.classList.remove('message-reveal');
+      msgContainer.style.opacity = '0';
+      msgContainer.style.transform = 'translateY(20px)';
+      setTimeout(() => msgContainer.style.display = 'none', 300);
+      
+      // Hide button
+      const btn = document.getElementById('playAgainBtn');
+      btn.style.opacity = '0';
+      setTimeout(() => btn.style.display = 'none', 300);
+      
+      // Reset texts
+      updateHint("Try tapping different parts! 🐻");
+      document.getElementById('instructionText').style.opacity = '0.8';
+      
+      // Clear floating hearts
+      document.getElementById('floatingHearts').innerHTML = '';
+      
+      // Start with first guide
+      setTimeout(() => {
+        showGuide();
+        updateHint("Tap the left ear first! 👂");
+      }, 500);
+    }
+
+    // Initialize
+    createBgSparkles();
+    applyConfig();
+    showGuide();
+    updateHint("Tap the left ear first! 👂");
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c96c46ee55d3faf',t:'MTc3MDM0MDIyMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
